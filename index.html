@@ -136,7 +136,7 @@ td.n{text-align:right;font-family:Jua;color:var(--gold);white-space:nowrap}
   <p class="center"><span class="coins"><i class="coin"></i><span class="cc">0</span></span></p>
   <div class="panel sec"><h2>규칙</h2>
     <p>매 턴 무작위 카드 5장이 나옵니다. 그중 3장(도적은 4장)을 끌어다 번호 칸에 놓고 <b class="j">전투!</b>를 누르면 순서대로 발동해요. 그다음 적도 3번 행동합니다. 보스 드레이크의 공격은 화상(턴당 1 피해, 중첩 안 됨)을 남기고, 골렘의 대지 강타에 맞으면 기절해서 다음 턴 행동이 1회 줄어요. 적의 머리 위 말풍선은 다음 3번의 행동이니 미리 막거나 먼저 쓰러뜨리세요.</p>
-    <p>숲(1–4) → 어두운 숲(5–9) → 지하 동굴의 보스(10). 3스테이지와 7스테이지를 클리어하면 증강 3개 중 하나를 골라 강해질 수 있어요. 보스를 쓰러뜨리면 승리와 함께 코인 50개! HP가 0이 되면 끝. <b class="j">5턴 이내</b>로 스테이지를 클리어하면 퀘스트 보상 코인 10개! 내 턴과 적 턴을 합쳐 10·13·16턴이 되면 몬스터가 점점 강해지고, 18턴에는 광폭화해서 거의 이길 수 없어요 (보스 제외). 코인은 상점에서 새 카드를 해금하는 데 씁니다.</p></div>
+    <p>숲(1–4) → 어두운 숲(5–9) → 지하 동굴의 보스(10). 3스테이지와 7스테이지를 클리어하면 증강 3개 중 하나를 골라 강해질 수 있어요. 보스를 쓰러뜨리면 승리와 함께 코인 30개! HP가 0이 되면 끝. <b class="j">5턴 이내</b>로 스테이지를 클리어하면 퀘스트 보상 코인 5개! 내 턴과 적 턴을 합쳐 10·13·16턴이 되면 몬스터가 점점 강해지고, 18턴에는 광폭화해서 거의 이길 수 없어요 (보스 제외). 코인은 상점에서 새 카드를 해금하는 데 씁니다.</p></div>
 </section>
 
 <section class="screen" id="sSel">
@@ -240,7 +240,17 @@ drain:{n:'흡혈',t:'atk',v:'7',d:'7 피해 + HP 5 회복',p:40,f:async c=>{awai
 bigheal:{n:'대회복',t:'heal',v:'15',d:'HP 15 회복',p:40,f:()=>heal(15)},
 bash:{n:'방패 치기',t:'atk',v:'막+4',d:'현재 방어막+4 피해',p:45,f:c=>atk(H.block+4,c)},
 thunder:{n:'번개',t:'mag',v:'16',d:'16 마법 피해',p:50,f:c=>atk(16,c)},
-exec:{n:'처형',t:'atk',v:'6/30',d:'6 피해, 적 HP 30% 이하면 30',p:60,f:c=>atk(E.hp<=E.max*.3?30:6,c)}
+exec:{n:'처형',t:'atk',v:'6/30',d:'6 피해, 적 HP 30% 이하면 30',p:60,f:c=>atk(E.hp<=E.max*.3?30:6,c)},
+pierce:{n:'관통 찌르기',t:'atk',v:'8',d:'8 피해, 방어막 무시',p:40,f:c=>atk(8,c,1)},
+double:{n:'이중 베기',t:'atk',v:'7×2',d:'7 피해 2번',p:55,f:async c=>{await atk(7,c);await atk(7,c)}},
+fortify:{n:'요새',t:'def',v:'10',d:'방어막 10 + HP 4 회복',p:45,f:()=>{block(10);heal(4)}},
+cleanse:{n:'정화',t:'heal',v:'8',d:'독·화상 제거, HP 8 회복',p:35,f:()=>{H.psn=0;H.burn=0;heal(8);say('몸이 깨끗해졌다!')}},
+curse:{n:'저주',t:'buf',v:'힘-2',d:'적 힘 영구 -2',p:40,f:()=>{E.str-=2;pop('foe','힘 -2','#c9a0ff')}},
+warcry:{n:'함성',t:'buf',v:'+5',d:'다음 공격 +5, 방어막 5',p:40,f:()=>{H.plus+=5;block(5)}},
+plague:{n:'독안개',t:'mag',v:'3+독5',d:'3 마법 피해 + 적에게 독 5',p:45,f:async c=>{await atk(3,c);E.psn+=5;pop('foe','독 +5','#9be36b')}},
+meteor:{n:'메테오',t:'mag',v:'22',d:'22 마법 피해',p:70,f:c=>atk(22,c)},
+wall2:{n:'방패 들기',t:'def',v:'피해0',d:'기사 전용 · 다음 적 턴 공격 피해 0',p:60,only:'knight',f:()=>{H.wall=true;pop('hero','방패 들기!','#8cb8ff');say('방패를 들어 올렸다! 이번 적 턴의 공격을 모두 막는다.')}},
+counter:{n:'반격 태세',t:'def',v:'반격5',d:'방어막 4, 이번 적 턴에 공격받을 때마다 5 반격',p:45,f:()=>{block(4);H.counter=(H.counter||0)+5;say('반격 태세! 적이 공격하면 바로 되받아친다.')}}
 };
 const HEROES={
 knight:{n:'기사',hp:70,ps:'방어 카드 방어막 +3',pool:['slash','slash','heavy','guard','guard','heal','focus']},
@@ -257,7 +267,7 @@ orc:{n:'오크',hp:60,pat:[['atk',5],['def',4],['big',8],['atk',4]]},
 golem:{n:'골렘',hp:170,boss:1,pat:[['def',6],['atk',4],['quake',6],['str',1],['atk',4],['big',9],['atk',3]]},
 drake:{n:'드레이크',hp:160,boss:1,pat:[['atk',4],['drain',4],['def',5],['big',9],['atk',3]]}
 };
-const QT=5,QC=10;
+const QT=5,QC=5;
 // 5스테이지 클리어 시 3개 중 1개 선택
 const AUG={
 hp:{n:'강철 피부',d:'최대 HP +20, 즉시 HP 20 회복',f:()=>{H.max+=20;H.hp+=20}},
@@ -312,14 +322,14 @@ function tick(){
   pop('foe',r.n+'!','#ff4a3a');flash('#foeA');
 }
 function newTurn(){
-  G.turn++;tick();G.struck=false;if(E.k==='bat')E.dodge=4;const pool=HEROES[H.id].pool.concat(meta.unl);
+  G.turn++;tick();G.struck=false;if(E.k==='bat')E.dodge=4;const pool=HEROES[H.id].pool.concat(meta.unl.filter(k=>CARDS[k]&&(!CARDS[k].only||CARDS[k].only===H.id)));
   G.hand=Array.from({length:H.handN||5},()=>({id:pick(pool),used:false}));const n=(HEROES[H.id].acts||3)-(H.stun?1:0);G.slots=Array(n).fill(null);if(H.stun){H.stun=false;say(`기절! 이번 턴은 ${n}번만 행동할 수 있다.`)}
   if(H.ward){H.block+=H.ward;pop('hero','수호 +'+H.ward,'#8cb8ff')}
   G.busy=false;render();
 }
 function cardHTML(id,a=''){const c=CARDS[id];return `<div class="card t-${c.t}" ${a}><div class="top"><svg viewBox="0 0 16 16">${IC[c.t]}</svg><span>${TN[c.t]}</span></div><div class="cn">${c.n}</div><div class="cv">${c.v}</div><div class="cd">${c.d}</div></div>`}
 function tags(o,hero){let t='';if(o.block)t+=`<span class="tag blk">방어막 ${o.block}</span>`;if(o.psn)t+=`<span class="tag psn">독 ${o.psn}</span>`;if(o.burn)t+=`<span class="tag brn">화상 ${o.burn}턴 (턴당 1)</span>`;if(o.stun)t+=`<span class="tag stn">기절: 다음 턴 행동 -1</span>`;
-  if(hero){if(o.coat)t+=`<span class="tag psn">칼날에 독 ${o.coat}</span>`;for(const a of o.augs||[])t+=`<span class="tag aug">${a}</span>`;if(o.mult>1)t+=`<span class="tag bf">공격 ×${o.mult}</span>`;if(o.plus)t+=`<span class="tag bf">공격 +${o.plus}</span>`}
+  if(hero){if(o.wall)t+=`<span class="tag blk">방패 들기: 피해 0</span>`;if(o.counter)t+=`<span class="tag blk">반격 ${o.counter}</span>`;if(o.coat)t+=`<span class="tag psn">칼날에 독 ${o.coat}</span>`;for(const a of o.augs||[])t+=`<span class="tag aug">${a}</span>`;if(o.mult>1)t+=`<span class="tag bf">공격 ×${o.mult}</span>`;if(o.plus)t+=`<span class="tag bf">공격 +${o.plus}</span>`}
   else{if(o.rage)t+=`<span class="tag rg">${['','분노','격노','폭주','광폭화'][o.rage]}</span>`;if(o.str)t+=`<span class="tag bf">힘 +${o.str}</span>`;if(o.weak)t+=`<span class="tag">약화 -${o.weak}</span>`}return t}
 function plate(o,hero){const ab=!hero&&ABIL[o.k];return `<div class="nm"><span>${o.n}</span><span>${Math.max(0,o.hp)} / ${o.max}</span></div><div class="bar"><i style="width:${Math.max(0,o.hp)/o.max*100}%"></i></div>${ab?`<div class="ab"><b>${ab[0]}</b> ${ab[1]}${(o.k==='slime'||o.k==='skeleton')&&o.used?' (사용함)':''}</div>`:''}<div class="tags">${tags(o,hero)}</div>`}
 const ABIL={slime:['재생','HP가 절반 이하로 처음 떨어지면 HP 10 회복'],bat:['회피','매 턴 처음 받는 공격 피해 -4'],goblin:['비열함','방어막이 없으면 공격 피해 +3'],skeleton:['불굴','처음 쓰러지면 HP 12로 부활'],witch:['흑마법','살아있는 동안 내 회복량 절반'],orc:['피의 분노','HP 절반 이하일 때 공격 피해 +3 · 턴 합계 강화는 절반만 받음'],golem:['대지 강타','맞으면 기절: 다음 턴 행동 -1'],drake:['화염','공격마다 화상 2턴 (턴당 1, 중첩 없음)']};
@@ -344,10 +354,10 @@ function place(h,s){ // hand index h into slot s
 function unplace(s){const h=G.slots[s];if(h==null)return;G.hand[h].used=false;G.slots[s]=null;render()}
 
 /* ---------- combat ---------- */
-async function atk(base,c){
+async function atk(base,c,pr){
   let d=base+c.p+(H.dmg||0)+(c.t==='mag'&&H.id==='mage'?3:0);if(H.first&&!G.struck){d+=H.first;G.struck=true}d*=c.m;if(H.id==='rogue'&&c.s===2&&c.t==='atk')d*=1.5;d=Math.round(d);
   if(E.k==='bat'&&E.dodge){const r=Math.min(d,E.dodge);d-=r;E.dodge=0;pop('foe','회피 -'+r,'#cfe0ff')}
-  await lunge('#heroA');const ab=Math.min(E.block,d);E.block-=ab;const real=d-ab;E.hp-=real;
+  await lunge('#heroA');const ab=pr?0:Math.min(E.block,d);E.block-=ab;const real=d-ab;E.hp-=real;
   pop('foe',real?'-'+real:'막힘',real?'#ffd24a':'#9cc4ff');flash('#foeA');
   if(H.coat){const v=H.coat;E.psn+=v;H.coat=0;setTimeout(()=>pop('foe','독 +'+v,'#9be36b'),200)} // 독 바르기: 공격할 때 독이 들어감
   if(E.k==='slime'&&!E.used&&E.hp>0&&E.hp<=E.max/2){E.used=1;E.hp+=10;say('슬라임이 몸을 다시 뭉쳤다! (HP +10)');setTimeout(()=>pop('foe','재생 +10','#7be39a'),250)}
@@ -380,18 +390,19 @@ async function enemyTurn(){
   G.ecur=n;render();
   if(isAtk(a)){
     const d=Math.max(0,v+E.str-E.weak+(E.k==='goblin'&&!H.block?3:0)+(E.k==='orc'&&E.hp<=E.max/2?3:0));E.weak=0;say(`${E.n}의 ${n+1}번째 행동: ${AN[a].replace('!','')}!`);
-    await lunge('#foeA');const ab=Math.min(H.block,d);H.block-=ab;const real=d-ab;H.hp-=real;
+    await lunge('#foeA');const ab=H.wall?d:Math.min(H.block,d);if(!H.wall)H.block-=ab;const real=d-ab;H.hp-=real;
     pop('hero',real?'-'+real:'막음!',real?'#ff6b5a':'#9cc4ff');flash('#heroA');
     if(a==='drain'&&real){E.hp=Math.min(E.max,E.hp+real);pop('foe','+'+real,'#7be39a')}
     if(H.thorns){E.hp-=H.thorns;setTimeout(()=>pop('foe','가시 -'+H.thorns,'#ffd24a'),150);if(foeDead()){G.eTurn=false;render();return win()}}
-    if(E.k==='drake'){H.burn=2;setTimeout(()=>pop('hero','화상!','#ff9d3a'),250)}
-    if(a==='quake'){H.stun=true;say(`${E.n}의 대지 강타! 기절해서 다음 턴 행동 횟수가 1 줄어든다.`);setTimeout(()=>pop('hero','기절!','#ffe066'),250)}
+    if(H.counter&&H.hp>0){const cx=G.cx;G.cx={t:'atk',id:'counter'};await lunge('#heroA');G.cx=cx;E.hp-=H.counter;pop('foe','반격 -'+H.counter,'#ffd24a');flash('#foeA');render();if(foeDead()){G.eTurn=false;H.counter=0;render();return win()}} // 반격 태세
+    if(E.k==='drake'&&!H.wall){H.burn=2;setTimeout(()=>pop('hero','화상!','#ff9d3a'),250)}
+    if(a==='quake'&&!H.wall){H.stun=true;say(`${E.n}의 대지 강타! 기절해서 다음 턴 행동 횟수가 1 줄어든다.`);setTimeout(()=>pop('hero','기절!','#ffe066'),250)}
   }else if(a==='def'){E.block+=v;say(`${E.n}의 ${n+1}번째 행동: 몸을 웅크렸다.`);pop('foe','방어 +'+v,'#8cb8ff')}
   else if(a==='psn'){H.psn+=v;say(`${E.n}의 ${n+1}번째 행동: 저주! 독에 걸렸다.`);pop('hero','독 +'+v,'#9be36b')}
   else{E.str+=v;say(`${E.n}의 ${n+1}번째 행동: 힘이 강해졌다!`);pop('foe','힘 +'+v,'#ffb347')}
   E.pi++;render();await wait(550);
   }
-  E.weak=0;G.eTurn=false;
+  E.weak=0;G.eTurn=false;H.counter=0;H.wall=false;
   if(H.burn&&H.hp>0){H.hp-=1;H.burn--;pop('hero','화상 -1','#ff9d3a');render();await wait(450)}
   if(H.psn&&H.hp>0){H.hp-=H.psn;pop('hero','독 -'+H.psn,'#9be36b');H.psn--;render();await wait(450)}
   if(H.regen&&H.hp>0){heal(H.regen,1);render();await wait(300)}
@@ -401,11 +412,11 @@ async function enemyTurn(){
 }
 async function win(){
   $('#foeA').classList.add('dead');await wait(700);$('#foeA').classList.remove('dead');
-  const quick=G.turn<=QT,coin=5+G.stage+(quick?QC:0)+(H.coinB||0),pts=100+(quick?50:0);
+  const quick=G.turn<=QT,coin=G.stage+(quick?QC:0)+(H.coinB||0),pts=100+(quick?50:0);
   G.score+=pts;meta.coins+=coin;G.got+=coin;if(quick)G.quick++;
-  if(G.stage===10){meta.coins+=50;G.got+=50;G.bonus=50;saveMeta();return end(true)}
+  if(G.stage===10){meta.coins+=30;G.got+=30;G.bonus=30;saveMeta();return end(true)}
   saveMeta();
-  const hl=Math.min(Math.round(H.max*.4)+(H.medic||0),H.max-H.hp);H.hp+=hl;H.block=0;H.psn=0;H.burn=0;H.stun=false;H.mult=1;H.plus=0;H.coat=0;
+  const hl=Math.min(Math.round(H.max*.4)+(H.medic||0),H.max-H.hp);H.hp+=hl;H.block=0;H.psn=0;H.burn=0;H.stun=false;H.mult=1;H.plus=0;H.coat=0;H.counter=0;H.wall=false;
   const nx=G.stage+1,msg=nx===5?'<p>숲이 점점 어두워진다… 어두운 숲에 들어섭니다.</p>':nx===10?'<p>발밑에 지하 동굴 입구가 보인다. 보스가 기다립니다!</p>':'';
   overlay(`<h2>스테이지 ${G.stage} 클리어!</h2><ul><li>사용한 턴<b>${G.turn}턴</b></li><li>퀘스트 (${QT}턴 이내)<b>${quick?`달성 +${QC}`:"실패"}</b></li><li>획득 코인<b>+${coin}</b></li><li>점수<b>+${pts}</b></li><li>휴식 회복<b>HP +${hl}</b></li></ul>${msg}${(G.stage===3||G.stage===7)?`<h3 class="augh">증강 선택 — 하나를 골라 다음 스테이지로</h3><div class="augs">${Object.keys(AUG).filter(k=>!(AUG[k].once&&H.augs.includes(AUG[k].n))).sort(()=>Math.random()-.5).slice(0,3).map(k=>`<button class="aug" data-aug="${k}"><b>${AUG[k].n}</b><span>${AUG[k].d}</span></button>`).join('')}</div>`:'<button id="next">다음 스테이지</button>'}`);
   const go=()=>{closeOv();G.stage++;startStage()};
