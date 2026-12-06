@@ -245,26 +245,26 @@ focus:{n:'집중',t:'buf',v:'×2',d:'다음 공격 피해 2배',f:()=>{H.mult*=2
 fire:{n:'파이어볼',t:'mag',v:'9',d:'9 마법 피해',f:c=>atk(9,c)},
 frost:{n:'얼음창',t:'mag',v:'5',d:'5 피해, 적 다음 공격 -4',f:async c=>{await atk(5,c);E.weak+=4}},
 venom:{n:'독 바르기',t:'buf',v:'독4',d:'다음 공격에 독 4',f:()=>{H.coat=(H.coat||0)+4;pop('hero','칼날에 독 +4','#9be36b');say('칼날에 독을 발랐다! 다음 공격이 적중하면 독이 들어간다.')}},
-whirl:{sword:1,n:'회전 베기',t:'atk',v:'4×3',d:'4 피해 3번',p:30,f:async c=>{for(let i=0;i<3;i++)await atk(4,c)}},
-wall:{n:'철벽',t:'def',v:'14',d:'방어막 14',p:30,f:()=>block(14)},
-rage:{n:'분노',t:'buf',v:'+8',d:'다음 공격 피해 +8',p:35,f:()=>{H.plus+=8;say('분노가 차오른다!')}},
-drain:{n:'흡혈',t:'atk',v:'7',d:'7 피해 + HP 5 회복',p:40,f:async c=>{await atk(7,c);heal(5)}},
-bigheal:{n:'대회복',t:'heal',v:'15',d:'HP 15 회복',p:40,f:()=>heal(15)},
-bash:{n:'방패 치기',t:'atk',v:'막+4',d:'현재 방어막+4 피해',p:45,f:c=>atk(H.block+4,c)},
-thunder:{n:'번개',t:'mag',v:'16',d:'16 마법 피해',p:50,f:c=>atk(16,c)},
-exec:{sword:1,n:'처형',t:'atk',v:'6/30',d:'6 피해, 적 HP 30% 이하면 30',p:60,f:c=>atk(E.hp<=E.max*.3?30:6,c)},
-pierce:{n:'관통 찌르기',t:'atk',v:'8',d:'8 피해, 방어막 무시',p:40,f:c=>atk(8,c,1)},
-double:{sword:1,n:'이중 베기',t:'atk',v:'7×2',d:'7 피해 2번',p:55,f:async c=>{await atk(7,c);await atk(7,c)}},
-fortify:{n:'요새',t:'def',v:'10',d:'방어막 10 + HP 4 회복',p:45,f:()=>{block(10);heal(4)}},
-cleanse:{n:'정화',t:'heal',v:'8',d:'독·화상 제거, HP 8 회복',p:35,f:()=>{H.psn=0;H.burn=0;heal(8);say('몸이 깨끗해졌다!')}},
-curse:{n:'저주',t:'buf',v:'힘-2',d:'적 힘 영구 -2',p:40,f:()=>{E.str-=2;pop('foe','힘 -2','#c9a0ff')}},
-warcry:{n:'함성',t:'buf',v:'+5',d:'다음 공격 +5, 방어막 5',p:40,f:()=>{H.plus+=5;block(5)}},
-plague:{n:'독 칼날',t:'atk',v:'3+독5',d:'3 피해 + 적에게 독 5',p:45,only:'rogue',f:async c=>{await atk(3,c);E.psn+=5;pop('foe','독 +5','#9be36b')}},
-meteor:{n:'메테오',t:'mag',v:'22',d:'22 마법 피해',p:70,f:c=>atk(22,c)},
-wall2:{n:'방패 들기',t:'def',v:'피해0',d:'다음 적 턴 공격 피해 0 · 스테이지마다 1번',p:60,only:'knight',f:()=>{if(G.wallUsed){pop('hero','이미 사용','#cdb894');say('방패 들기는 스테이지마다 한 번만 쓸 수 있다.');return}G.wallUsed=true;H.wall=true;pop('hero','방패 들기!','#8cb8ff');say('방패를 들어 올렸다! 이번 적 턴의 공격을 모두 막는다.')}},
-freeze:{n:'얼음 감옥',t:'mag',v:'4+빙결',d:'4 마법 피해, 적 이번 턴 행동 -1',p:60,only:'mage',f:async c=>{await atk(4,c);E.skip=1;pop('foe','빙결!','#8ae8ff');say('적이 얼음에 갇혔다! 이번 턴 행동이 1회 줄어든다.')}},
-toxburst:{n:'독 폭발',t:'atk',v:'독×3',d:'적의 독 ×3 피해 (4~60), 독 제거',p:60,only:'rogue',f:async c=>{const b=Math.min(60,Math.max(4,E.psn*3));E.psn=0;await atk(b,c)}},
-counter:{n:'반격 태세',t:'def',v:'반격2',d:'방어막 4, 이번 적 턴에 공격받을 때마다 2 반격',p:45,f:()=>{block(4);H.counter=(H.counter||0)+2;say('반격 태세! 적이 공격하면 바로 되받아친다.')}}
+whirl:{sword:1,n:'회전 베기',t:'atk',v:'4×3',d:'4 피해 3번',p:20,f:async c=>{for(let i=0;i<3;i++)await atk(4,c)}},
+wall:{n:'철벽',t:'def',v:'14',d:'방어막 14',p:20,f:()=>block(14)},
+rage:{n:'분노',t:'buf',v:'+8',d:'다음 공격 피해 +8',p:25,f:()=>{H.plus+=8;say('분노가 차오른다!')}},
+drain:{n:'흡혈',t:'atk',v:'7',d:'7 피해 + HP 5 회복',p:30,f:async c=>{await atk(7,c);heal(5)}},
+bigheal:{n:'대회복',t:'heal',v:'15',d:'HP 15 회복',p:30,f:()=>heal(15)},
+bash:{n:'방패 치기',t:'atk',v:'막+4',d:'현재 방어막+4 피해',p:35,f:c=>atk(H.block+4,c)},
+thunder:{n:'번개',t:'mag',v:'16',d:'16 마법 피해',p:40,f:c=>atk(16,c)},
+exec:{sword:1,n:'처형',t:'atk',v:'6/30',d:'6 피해, 적 HP 30% 이하면 30',p:50,f:c=>atk(E.hp<=E.max*.3?30:6,c)},
+pierce:{n:'관통 찌르기',t:'atk',v:'8',d:'8 피해, 방어막 무시',p:30,f:c=>atk(8,c,1)},
+double:{sword:1,n:'이중 베기',t:'atk',v:'7×2',d:'7 피해 2번',p:45,f:async c=>{await atk(7,c);await atk(7,c)}},
+fortify:{n:'요새',t:'def',v:'10',d:'방어막 10 + HP 4 회복',p:35,f:()=>{block(10);heal(4)}},
+cleanse:{n:'정화',t:'heal',v:'8',d:'독·화상 제거, HP 8 회복',p:25,f:()=>{H.psn=0;H.burn=0;heal(8);say('몸이 깨끗해졌다!')}},
+curse:{n:'저주',t:'buf',v:'힘-2',d:'적 힘 영구 -2',p:30,f:()=>{E.str-=2;pop('foe','힘 -2','#c9a0ff')}},
+warcry:{n:'함성',t:'buf',v:'+5',d:'다음 공격 +5, 방어막 5',p:30,f:()=>{H.plus+=5;block(5)}},
+plague:{n:'독 칼날',t:'atk',v:'3+독5',d:'3 피해 + 적에게 독 5',p:35,only:'rogue',f:async c=>{await atk(3,c);E.psn+=5;pop('foe','독 +5','#9be36b')}},
+meteor:{n:'메테오',t:'mag',v:'22',d:'22 마법 피해',p:60,f:c=>atk(22,c)},
+wall2:{n:'방패 들기',t:'def',v:'피해0',d:'다음 적 턴 공격 피해 0 · 스테이지마다 1번',p:50,only:'knight',f:()=>{if(G.wallUsed){pop('hero','이미 사용','#cdb894');say('방패 들기는 스테이지마다 한 번만 쓸 수 있다.');return}G.wallUsed=true;H.wall=true;pop('hero','방패 들기!','#8cb8ff');say('방패를 들어 올렸다! 이번 적 턴의 공격을 모두 막는다.')}},
+freeze:{n:'얼음 감옥',t:'mag',v:'4+빙결',d:'4 마법 피해, 적 이번 턴 행동 -1',p:50,only:'mage',f:async c=>{await atk(4,c);E.skip=1;pop('foe','빙결!','#8ae8ff');say('적이 얼음에 갇혔다! 이번 턴 행동이 1회 줄어든다.')}},
+toxburst:{n:'독 폭발',t:'atk',v:'독×3',d:'적의 독 ×3 피해 (4~60), 독 제거',p:50,only:'rogue',f:async c=>{const b=Math.min(60,Math.max(4,E.psn*3));E.psn=0;await atk(b,c)}},
+counter:{n:'반격 태세',t:'def',v:'반격2',d:'방어막 4, 이번 적 턴에 공격받을 때마다 2 반격',p:35,f:()=>{block(4);H.counter=(H.counter||0)+2;say('반격 태세! 적이 공격하면 바로 되받아친다.')}}
 };
 // 직업별 사용 제한: 전용 카드 > 마법은 마법사만 > 검 베기는 마법사 불가
 const canUse=(k,h)=>{const c=CARDS[k];if(!c)return false;if(c.only)return c.only===h;if(c.t==='mag')return h==='mage';if(c.sword)return h!=='mage';return true};
@@ -558,7 +558,7 @@ const hemi=new THREE.HemisphereLight(0xffffff,0x445533,1);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(-4,9,6);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
 Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-4,near:1,far:30});sun.shadow.bias=-.0008;scene.add(sun,sun.target);
 const fill=new THREE.DirectionalLight(0xffffff,.5);fill.position.set(1,3,10);scene.add(fill);
-let world=null,mode='',camY=1.75,lookY=1.25,shake=0;
+let world=null,mode='',camY=1.75,lookY=1.25,shake=0,wideFit=false;
 const fx=new THREE.Group();scene.add(fx);
 
 const AREA={
@@ -709,22 +709,57 @@ function procActor(key,side){
     for(const s of [-1,1])mesh(new THREE.BoxGeometry(.5,1,.55),sm2,s*.38,.5,0,g);
     P.idle=(t,a)=>{const b=Math.sin(t*1.6);P.t.position.y=1.55+b*.03;P.la.rotation.x=b*.08+(a.swing||0)*-2.4;P.ra.rotation.x=-b*.08+(a.swing||0)*-2.4;P.head.rotation.y=Math.sin(t*.7)*.15};
   }else if(key==='drake'){
-    h=2.6;const rm=mat(0xc43c30),dm=mat(0x8a2a24),bm=mat(0xf0b26a),hm=mat(0xf2e2c0),wm=mat(0x7a2a2a,{side:THREE.DoubleSide});
-    P.b=new THREE.Group();P.b.position.y=1.1;g.add(P.b);
-    mesh(new THREE.SphereGeometry(.7,14,10),rm,0,0,0,P.b).scale.set(1,.85,1.35);mesh(new THREE.SphereGeometry(.55,12,8),bm,0,-.15,.25,P.b).scale.set(.9,.7,1.2);
-    for(const [x,z] of [[-.4,.5],[.4,.5],[-.4,-.5],[.4,-.5]])mesh(new THREE.CylinderGeometry(.13,.11,.7,6),dm,x,-.65,z,P.b);
-    P.neck=new THREE.Group();P.neck.position.set(0,.35,.7);P.b.add(P.neck);
-    mesh(new THREE.CylinderGeometry(.2,.28,.65,8),rm,0,.28,.12,P.neck).rotation.x=.7;
-    P.head=new THREE.Group();P.head.position.set(0,.6,.42);P.neck.add(P.head);
-    mesh(new THREE.BoxGeometry(.48,.38,.55),rm,0,0,0,P.head);mesh(new THREE.BoxGeometry(.36,.22,.45),rm,0,-.06,.42,P.head);
-    P.jaw=mesh(new THREE.BoxGeometry(.32,.08,.45),dm,0,-.2,.38,P.head);
-    for(const x of [-.15,.15]){mesh(new THREE.ConeGeometry(.06,.38,5),hm,x,.3,-.18,P.head).rotation.x=-.7;mesh(new THREE.SphereGeometry(.05,6,5),new THREE.MeshBasicMaterial({color:0xffde59}),x*1.4,.08,.2,P.head)}
-    const sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(.5,1.1);sh.lineTo(1.6,.9);sh.quadraticCurveTo(1.3,.5,1.4,.2);sh.quadraticCurveTo(1,.3,.9,0);sh.quadraticCurveTo(.5,.15,0,0);
+    // 드래곤: 웅크린 네 다리, S자 목, 뿔 달린 머리와 벌어지는 턱, 뼈대 있는 날개, 등 가시, 스페이드 꼬리
+    h=2.7;const rm=mat(0xb8302a),dm=mat(0x6e1a18),bm=mat(0xe8a858),hm=mat(0xf0e2c0),cm=mat(0x2a1a14),wm=mat(0x9a2c26,{side:THREE.DoubleSide}),em=new THREE.MeshBasicMaterial({color:0xffd23a});
+    const up=new THREE.Vector3(0,1,0);
+    const bone=(p,a,b,r1,r2,m)=>{const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A),o=mesh(new THREE.CylinderGeometry(r2,r1,d.length(),7),m,0,0,0,p);o.position.copy(A).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(up,d.normalize());return o};
+    P.b=new THREE.Group();g.add(P.b);
+    mesh(new THREE.SphereGeometry(.72,16,12),rm,0,1.2,0,P.b).scale.set(.95,.82,1.5);
+    mesh(new THREE.SphereGeometry(.6,14,10),bm,0,1.0,.25,P.b).scale.set(.8,.6,1.3);
+    mesh(new THREE.SphereGeometry(.55,12,10),rm,0,1.12,-.75,P.b).scale.set(1,.9,1.1);
+    for(let z=.85;z>-1.1;z-=.24){const y=1.2+.57*Math.sqrt(Math.max(0,1-(z/1.1)**2));mesh(new THREE.ConeGeometry(.06,.24,4),dm,0,y+.08,z,P.b)}
+    const leg=(x,z,front)=>{const L=new THREE.Group();L.position.set(x,1.05,z);P.b.add(L);
+      const k=front?[0,-.5,.22]:[0,-.42,-.3],f=front?[0,-.95,.12]:[0,-.95,-.05];
+      bone(L,[0,0,0],k,.2,.15,rm);bone(L,k,f,.13,.1,dm);mesh(new THREE.SphereGeometry(.15,8,6),rm,k[0],k[1],k[2],L);
+      mesh(new THREE.BoxGeometry(.24,.1,.3),dm,f[0],f[1]-.02,f[2]+.1,L);
+      for(const cx of [-.08,0,.08])mesh(new THREE.ConeGeometry(.035,.14,5),cm,f[0]+cx,f[1]-.03,f[2]+.3,L).rotation.x=Math.PI/2;
+      return L};
+    leg(-.48,.6,1);leg(.48,.6,1);leg(-.5,-.65,0);leg(.5,-.65,0);
+    P.neck=new THREE.Group();P.neck.position.set(0,1.45,.85);P.b.add(P.neck);
+    const NP=[[0,0,0],[0,.32,.18],[0,.6,.28],[0,.84,.42]];
+    NP.forEach((p,i)=>{mesh(new THREE.SphereGeometry(.3-i*.03,12,10),rm,p[0],p[1],p[2],P.neck).scale.set(1,1,1.15);mesh(new THREE.ConeGeometry(.05,.2,4),dm,0,p[1]+.27-i*.03,p[2]-.06,P.neck)});
+    bone(P.neck,[0,-.1,.14],[0,.72,.52],.2,.14,bm);
+    P.head=new THREE.Group();P.head.position.set(0,.98,.6);P.neck.add(P.head);
+    mesh(new THREE.BoxGeometry(.46,.36,.5),rm,0,0,0,P.head);mesh(new THREE.BoxGeometry(.34,.22,.5),rm,0,-.04,.45,P.head);
+    mesh(new THREE.BoxGeometry(.52,.08,.22),dm,0,.17,.12,P.head);
+    P.jaw=new THREE.Group();P.jaw.position.set(0,-.16,.08);P.head.add(P.jaw);
+    mesh(new THREE.BoxGeometry(.3,.08,.72),dm,0,-.02,.33,P.jaw);
+    for(const x of [-.12,.12]){for(let j=0;j<3;j++)mesh(new THREE.ConeGeometry(.025,.09,4),hm,x,.06,.3+j*.15,P.jaw);mesh(new THREE.ConeGeometry(.028,.1,4),hm,x,-.19,.62,P.head).rotation.x=Math.PI}
+    for(const x of [-.17,.17]){
+      mesh(new THREE.SphereGeometry(.055,8,6),em,x*1.3,.06,.2,P.head).castShadow=false;
+      const horn=new THREE.Group();horn.position.set(x,.16,-.16);horn.rotation.set(-1.05,0,x>0?-.3:.3);P.head.add(horn);
+      mesh(new THREE.ConeGeometry(.07,.6,6),hm,0,.3,0,horn);
+      mesh(new THREE.ConeGeometry(.05,.32,4),dm,x*1.5,-.05,-.15,P.head).rotation.set(-1.3,0,x>0?-1:1);
+      mesh(new THREE.SphereGeometry(.03,6,5),new THREE.MeshBasicMaterial({color:0xff8a2a}),x*.4,.05,.7,P.head).castShadow=false;
+    }
+    P.mouth=new THREE.Object3D();P.mouth.position.set(0,-.12,.78);P.head.add(P.mouth);
+    const sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(1.1,.75);sh.lineTo(2.1,1.15);sh.quadraticCurveTo(1.9,.6,1.95,.15);sh.quadraticCurveTo(1.6,.3,1.45,-.15);sh.quadraticCurveTo(1.15,.05,.95,-.35);sh.quadraticCurveTo(.6,-.15,.3,-.4);sh.quadraticCurveTo(.15,-.15,0,0);
     const wg=new THREE.ShapeGeometry(sh);P.w=[];
-    for(const s of [-1,1]){const p=new THREE.Group();p.position.set(s*.35,.4,-.1);P.b.add(p);const w=mesh(wg,wm,0,0,0,p);w.scale.x=s;w.rotation.y=s*.3;P.w.push(p)}
-    let prev=P.b;for(let i=0;i<5;i++){const s=new THREE.Group();s.position.set(0,i?0:-.05,i?-.32:-.85);prev.add(s);mesh(new THREE.ConeGeometry(.22-i*.035,.5,6),rm,0,0,-.1,s).rotation.x=-Math.PI/2;prev=s;(P.tail||(P.tail=[])).push(s)}
-    P.idle=(t,a)=>{const f=Math.sin(t*2.2);P.w[0].rotation.z=.3+f*.35;P.w[1].rotation.z=-.3-f*.35;P.neck.rotation.x=Math.sin(t*1.3)*.08-(a.swing||0)*.5;P.jaw.rotation.x=(a.swing||0)*.6+Math.max(0,Math.sin(t*.9))*.08;
-      P.b.position.y=1.1+Math.sin(t*1.5)*.04;P.tail.forEach((s,i)=>s.rotation.y=Math.sin(t*2-i*.6)*.18)};
+    for(const s of [-1,1]){const p=new THREE.Group();p.position.set(s*.38,1.68,.3);P.b.add(p);const w=new THREE.Group();w.scale.x=s;w.rotation.y=s*.55;p.add(w);
+      mesh(wg,wm,0,0,0,w);bone(w,[0,0,0],[1.1,.75,0],.07,.05,dm);bone(w,[1.1,.75,0],[2.1,1.15,0],.05,.02,dm);
+      for(const e of [[1.95,.15],[1.45,-.15],[.95,-.35]])bone(w,[1.1,.75,0],[e[0],e[1],0],.03,.015,dm);
+      mesh(new THREE.ConeGeometry(.04,.16,4),hm,1.1,.85,0,w);P.w.push(p)}
+    P.tail=[];let prev=P.b;
+    for(let i=0;i<8;i++){const s=new THREE.Group();if(i)s.position.set(0,-.02,-.3);else s.position.set(0,1.1,-1.25);prev.add(s);const r=.3-i*.032;
+      mesh(new THREE.SphereGeometry(r,10,8),rm,0,0,0,s).scale.set(1,.9,1.6);mesh(new THREE.ConeGeometry(.045,.18-i*.012,4),dm,0,r*.85,0,s);prev=s;P.tail.push(s)}
+    mesh(new THREE.OctahedronGeometry(.22),dm,0,0,-.22,prev).scale.set(1.3,.25,1.6);
+    P.idle=(t,a)=>{const br=Math.sin(t*1.6),sw=a.swing||0,ra=a.rear||0,bt=a.breath||0;
+      P.b.rotation.x=-ra*.3;P.b.position.y=ra*.12;P.b.scale.set(1+br*.015,1+br*.02,1);
+      const f=Math.sin(t*1.8)*.12;P.w.forEach((p,i)=>{const s=i?1:-1;p.rotation.z=s*(.35+f+ra*.6)});
+      P.neck.rotation.x=Math.sin(t*1.1)*.05+sw*.6-ra*.25+bt*.25;P.neck.rotation.y=Math.sin(t*.7)*.08;
+      P.head.rotation.x=.25+sw*.15;P.jaw.rotation.x=.06+Math.max(0,Math.sin(t*.8))*.06+sw*.6+bt*.55;
+      P.tail.forEach((s,i)=>{s.rotation.y=Math.sin(t*1.6-i*.5)*.12;s.rotation.x=i<3?.12:-.05});
+      if(t-(P.smk||0)>.8&&!a.dead){P.smk=t;const m=new THREE.Vector3();P.mouth.getWorldPosition(m);burst(m,0x5a4a44,2,.3,1.5,.05,.9)}};
   }
   const a=new Actor(g,h,side);a.key=key;a.proc=(t,a)=>{P.idle&&P.idle(t,a)};a.P=P;return a;
 }
@@ -745,6 +780,9 @@ function bolt(from,to,col,dur=.28,size=.16){
   const l=new THREE.PointLight(col,4,4);m.add(l);m.position.copy(from);fx.add(m);
   tw(dur,k=>{m.position.lerpVectors(from,to,k);m.position.y+=Math.sin(k*Math.PI)*.4;m.rotation.x+=.3;if(Math.random()<.6)burst(m.position,col,1,.4,.5,.04,.3)},()=>{fx.remove(m);burst(to,col,18,3,1,.08,.5)});
 }
+function flame(from,to){const m=new THREE.Mesh(PG,new THREE.MeshBasicMaterial({color:0xffe066,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));m.position.copy(from);m.scale.setScalar(.08);fx.add(m);
+  const c1=new THREE.Color(0xffe066),c2=new THREE.Color(0xff3a10);
+  tw(.34,k=>{m.position.lerpVectors(from,to,k);m.scale.setScalar(.08+k*.38);m.material.color.copy(c1).lerp(c2,k);m.material.opacity=1-k*k},()=>{fx.remove(m);m.material.dispose()})}
 function lightning(to){const pts=[];let p=to.clone().add(new THREE.Vector3(0,6,0));for(let i=0;i<=8;i++){pts.push(new THREE.Vector3(to.x+(Math.random()-.5)*(i<8?.5:0),to.y+6-i*.75,to.z))}
   const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0xfff27a}));fx.add(l);const pl=new THREE.PointLight(0xfff27a,30,10);pl.position.copy(to);pl.position.y+=1;fx.add(pl);
   tw(.3,k=>{l.material.opacity=1-k;pl.intensity=30*(1-k)},()=>{fx.remove(l,pl);l.geometry.dispose()});burst(to,0xfff27a,20,3.5,1,.07,.5)}
@@ -757,7 +795,7 @@ function place(a,x,face){a.home=x;a.face(face);a.update(0,now());scene.add(a.roo
 function fit(){
   const el=R.domElement.parentElement;if(!el)return;const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;
   R.setSize(w,h,false);cam.aspect=w/h;const half=Math.tan(THREE.MathUtils.degToRad(cam.fov/2));
-  const needW=mode==='title'?4.2:(cam.aspect<1.2?3.75:4),needH=mode==='title'?2.6:2.35;const d=Math.max(needH/half,needW/(half*cam.aspect));
+  const needW=mode==='title'?4.2:(cam.aspect<1.2?3.75:4)+(wideFit?.9:0),needH=mode==='title'?2.6:2.35;const d=Math.max(needH/half,needW/(half*cam.aspect));
   const ly=Math.max(lookY,d*half*.7),cy=camY+(ly-lookY);cam.position.set(0,cy,d);cam.lookAt(0,ly,0);cam.updateProjectionMatrix();cam.userData.base=cam.position.clone();
 }
 new ResizeObserver(fit).observe(document.body);
@@ -769,13 +807,13 @@ V3.mount=id=>{
   fit();
 };
 function buildTitle(){
-  clearActors();buildWorld('forest');camY=1.7;lookY=1.55;
+  clearActors();buildWorld('forest');wideFit=false;camY=1.7;lookY=1.55;
   place(makeActor('knight',1),-2.9,.35);place(makeActor('mage',1),-1.7,.2);place(makeActor('rogue',1),-.5,.05);
   place(makeActor('slime',-1),1.7,-.5);place(makeActor('goblin',-1),3,-.35);
   actors[2].play('Cheer',false);
 }
 V3.stage=(area,foeKey,heroId)=>{mode='game';mountTo('#gBg');
-  clearActors();buildWorld(area);const big=foeKey==='golem'||foeKey==='drake';camY=big?2.1:1.95;lookY=big?1.6:1.45;
+  clearActors();buildWorld(area);const big=foeKey==='golem'||foeKey==='drake';wideFit=foeKey==='drake';camY=big?2.1:1.95;lookY=big?1.6:1.45;
   hero=place(makeActor(heroId,1),-2.3,Math.PI/2-.45);heroKey=heroId;
   const boss=foeKey==='golem'||foeKey==='drake';foe=place(makeActor(foeKey,-1),boss?2.5:2.3,-Math.PI/2+.45);
   foe.lift=0;foe.root.scale.setScalar(.01);tw(.45,k=>foe.root.scale.setScalar(Math.max(.01,ease(k))));
@@ -787,17 +825,24 @@ V3.attack=async(who,cx)=>{
   const a=who==='hero'?hero:foe,b=who==='hero'?foe:hero;if(!a||!b)return;
   const gap=Math.abs(b.home-a.home),k=a.key;
   // 원거리: 마법 카드, 마녀, 드레이크 브레스
-  const ranged=(who==='hero'&&cx.t==='mag')||k==='witch'||(k==='drake'&&cx.t==='big');
+  // 드레이크 화염 브레스: 몸을 세웠다가 입에서 불길을 쏟아냄
+  if(k==='drake'&&cx.t==='big'){
+    tw(.3,q=>a.rear=Math.sin(q*Math.PI/2));await sleep(300);a.breath=1;tw(.3,q=>a.rear=1-q);
+    const m=new THREE.Vector3(),to=chest(b),pl=new THREE.PointLight(0xff7a2a,0,9);fx.add(pl);
+    for(let i=0;i<18;i++)setTimeout(()=>{a.P.mouth.getWorldPosition(m);flame(m.clone(),to.clone().add(new THREE.Vector3((Math.random()-.5)*.35,(Math.random()-.5)*.6,(Math.random()-.5)*.5)));pl.position.copy(m);pl.intensity=8+Math.random()*6},i*28);
+    await sleep(380);shake=.25;burst(to,0xff8a2a,24,3,1.2,.09,.6);setTimeout(()=>{a.breath=0;fx.remove(pl)},250);return;
+  }
+  const ranged=(who==='hero'&&cx.t==='mag')||k==='witch';
   if(ranged){
     const col=who==='hero'?(MAGC[cx.id]||0xb48cff):k==='drake'?0xff6a1a:0x9be36b;
     if(a.mixer)a.play(a.kay.magic?'Spellcast_Shoot':'Spellcast_Shoot');else{a.swing=0;tw(.35,q=>a.swing=Math.sin(q*Math.PI))}
     await sleep(260);
     if(cx.id==='thunder'){lightning(new THREE.Vector3(b.home,0,0));await sleep(60)}
-    else if(k==='drake'){for(let i=0;i<6;i++)setTimeout(()=>bolt(chest(a).add(new THREE.Vector3(-.6,.7,0)),chest(b).add(new THREE.Vector3(0,(Math.random()-.5)*.6,0)),i%2?0xffc23a:0xff5a1a,.3,.13),i*40);await sleep(330)}
     else{bolt(chest(a).add(new THREE.Vector3(a.side*.4,.2,0)),chest(b),col);await sleep(280)}
     return;
   }
-  const dist=Math.max(0,gap-(b.key==='golem'||b.key==='drake'?2.1:1.25)-(k==='orc'?.3:0));
+  const reach=k==='drake'?1.5:k==='golem'?.8:0; // 몸이 긴 보스는 머리가 먼저 닿으니 덜 다가감
+  const dist=Math.max(0,gap-(b.key==='golem'||b.key==='drake'?2.1:1.25)-(k==='orc'?.3:0)-reach);
   if(a.mixer){const n=a.kay.atk,clip=n[Math.floor(Math.random()*n.length)];a.play(clip,true,.1,1.25)}
   else{a.swing=0;tw(.5,q=>a.swing=Math.sin(Math.min(1,q*1.3)*Math.PI))}
   if(k==='bat'||k==='slime')tw(.25,q=>a.lift=Math.sin(q*Math.PI)*(k==='slime'?.6:.2));
@@ -824,7 +869,7 @@ V3.die=who=>{const a=who==='hero'?hero:foe;if(!a)return;a.dead=true;a.flashT=now
   if(a.mixer)a.play(Math.random()<.5?'Death_A':'Death_B',true,.1);
   else{const r0=a.body.rotation.z;tw(.7,k=>{a.body.rotation.z=r0+(-a.side)*ease(k)*1.4;a.lift=-ease(k)*.3;a.root.scale.setScalar(1-ease(k)*.5)})}
   burst(chest(a),who==='hero'?0xff6b5a:0xffd24a,26,3,1.2,.08,.8);if(foe&&(foe.key==='golem'||foe.key==='drake')&&who==='foe')shake=.4};
-V3._dbg=()=>({mode,actors:actors.map(a=>({k:a.key,p:a.root.position.toArray().map(n=>+n.toFixed(2)),s:+a.obj.scale.x.toFixed(3),rs:a.root.scale.x,par:!!a.root.parent,dead:a.dead})),cam:cam.position.toArray(),tw:TW.length});
+V3._dbg=()=>({mode,actors:actors.map(a=>({k:a.key,p:a.root.position.toArray().map(n=>+n.toFixed(2)),s:+a.obj.scale.x.toFixed(3),rs:a.root.scale.x,par:!!a.root.parent,dead:a.dead})),cam:cam.position.toArray(),tw:TW.length,fx:fx.children.length});
 V3.cheer=()=>{hero&&!hero.dead&&hero.play('Cheer',true,.2)};
 V3.status=s=>{if(!hero||!foe)return;hero.shield.visible=s.hb>0&&!hero.dead;foe.shield.visible=s.eb>0&&!foe.dead;foe.rage=s.rage||0;hero.stars.visible=!!s.stun;
   hero.burn=s.burn;hero.psn=s.psn;foe.psn=s.epsn};
