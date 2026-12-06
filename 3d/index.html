@@ -244,7 +244,7 @@ heal:{n:'치유',t:'heal',v:'6',d:'HP 6 회복',f:()=>heal(6)},
 focus:{n:'집중',t:'buf',v:'×2',d:'다음 공격 피해 2배',f:()=>{H.mult*=2;say('다음 공격이 2배!')}},
 fire:{n:'파이어볼',t:'mag',v:'9',d:'9 마법 피해',f:c=>atk(9,c)},
 frost:{n:'얼음창',t:'mag',v:'5',d:'5 피해, 적 다음 공격 -4',f:async c=>{await atk(5,c);E.weak+=4}},
-venom:{n:'독 바르기',t:'buf',v:'독4',d:'적에게 독 4',f:()=>{E.psn+=4;pop('foe','독 +4','#9be36b')}},
+venom:{n:'독 바르기',t:'buf',v:'독4',d:'다음 공격에 독 4',f:()=>{H.coat=(H.coat||0)+4;pop('hero','칼날에 독 +4','#9be36b');say('칼날에 독을 발랐다! 다음 공격이 적중하면 독이 들어간다.')}},
 whirl:{n:'회전 베기',t:'atk',v:'4×3',d:'4 피해 3번',p:30,f:async c=>{for(let i=0;i<3;i++)await atk(4,c)}},
 wall:{n:'철벽',t:'def',v:'14',d:'방어막 14',p:30,f:()=>block(14)},
 rage:{n:'분노',t:'buf',v:'+8',d:'다음 공격 피해 +8',p:35,f:()=>{H.plus+=8;say('분노가 차오른다!')}},
@@ -257,7 +257,7 @@ exec:{n:'처형',t:'atk',v:'6/30',d:'6 피해, 적 HP 30% 이하면 30',p:60,f:c
 const HEROES={
 knight:{n:'기사',hp:70,ps:'방어 카드 방어막 +3',pool:['slash','slash','heavy','guard','guard','heal','focus']},
 mage:{n:'마법사',hp:55,ps:'마법 카드 피해 +3',pool:['fire','fire','frost','slash','guard','heal','focus']},
-rogue:{n:'도적',hp:60,acts:4,ps:'행동 4회 · 3번 칸 공격 카드 피해 ×1.5',pool:['stab','stab','slash','venom','guard','heal','focus']}
+rogue:{n:'도적',hp:45,acts:4,ps:'행동 4회 · 3번 칸 공격 카드 피해 ×1.5',pool:['stab','stab','slash','venom','guard','heal','focus']}
 };
 const FOES={
 slime:{n:'슬라임',hp:32,pat:[['atk',3],['def',3],['atk',3],['atk',4]]},
@@ -337,7 +337,7 @@ function newTurn(){
 }
 function cardHTML(id,a=''){const c=CARDS[id];return `<div class="card t-${c.t}" ${a}><div class="top"><svg viewBox="0 0 16 16">${IC[c.t]}</svg><span>${TN[c.t]}</span></div><div class="cn">${c.n}</div><div class="cv">${c.v}</div><div class="cd">${c.d}</div></div>`}
 function tags(o,hero){let t='';if(o.block)t+=`<span class="tag blk">방어막 ${o.block}</span>`;if(o.psn)t+=`<span class="tag psn">독 ${o.psn}</span>`;if(o.burn)t+=`<span class="tag brn">화상 ${o.burn}턴 (턴당 1)</span>`;if(o.stun)t+=`<span class="tag stn">기절: 다음 턴 행동 -1</span>`;
-  if(hero){for(const a of o.augs||[])t+=`<span class="tag aug">${a}</span>`;if(o.mult>1)t+=`<span class="tag bf">공격 ×${o.mult}</span>`;if(o.plus)t+=`<span class="tag bf">공격 +${o.plus}</span>`}
+  if(hero){if(o.coat)t+=`<span class="tag psn">칼날에 독 ${o.coat}</span>`;for(const a of o.augs||[])t+=`<span class="tag aug">${a}</span>`;if(o.mult>1)t+=`<span class="tag bf">공격 ×${o.mult}</span>`;if(o.plus)t+=`<span class="tag bf">공격 +${o.plus}</span>`}
   else{if(o.rage)t+=`<span class="tag rg">${['','분노','격노','폭주','광폭화'][o.rage]}</span>`;if(o.str)t+=`<span class="tag bf">힘 +${o.str}</span>`;if(o.weak)t+=`<span class="tag">약화 -${o.weak}</span>`}return t}
 function plate(o,hero){const ab=!hero&&ABIL[o.k];return `<div class="nm"><span>${o.n}</span><span>${Math.max(0,o.hp)} / ${o.max}</span></div><div class="bar"><i style="width:${Math.max(0,o.hp)/o.max*100}%"></i></div>${ab?`<div class="ab"><b>${ab[0]}</b> ${ab[1]}${(o.k==='slime'||o.k==='skeleton')&&o.used?' (사용함)':''}</div>`:''}<div class="tags">${tags(o,hero)}</div>`}
 const ABIL={slime:['재생','HP가 절반 이하로 처음 떨어지면 HP 10 회복'],bat:['회피','매 턴 처음 받는 공격 피해 -4'],goblin:['비열함','방어막이 없으면 공격 피해 +3'],skeleton:['불굴','처음 쓰러지면 HP 12로 부활'],witch:['흑마법','살아있는 동안 내 회복량 절반'],orc:['피의 분노','HP 절반 이하일 때 공격 피해 +3 · 턴 합계 강화는 절반만 받음'],golem:['대지 강타','맞으면 기절: 다음 턴 행동 -1'],drake:['화염','공격마다 화상 2턴 (턴당 1, 중첩 없음)']};
@@ -368,6 +368,7 @@ async function atk(base,c){
   if(E.k==='bat'&&E.dodge){const r=Math.min(d,E.dodge);d-=r;E.dodge=0;pop('foe','회피 -'+r,'#cfe0ff')}
   await lunge('#heroA');const ab=Math.min(E.block,d);E.block-=ab;const real=d-ab;E.hp-=real;
   pop('foe',real?'-'+real:'막힘',real?'#ffd24a':'#9cc4ff');flash('#foeA');
+  if(H.coat){const v=H.coat;E.psn+=v;H.coat=0;setTimeout(()=>pop('foe','독 +'+v,'#9be36b'),200)} // 독 바르기: 공격할 때 독이 들어감
   if(E.k==='slime'&&!E.used&&E.hp>0&&E.hp<=E.max/2){E.used=1;E.hp+=10;say('슬라임이 몸을 다시 뭉쳤다! (HP +10)');setTimeout(()=>pop('foe','재생 +10','#7be39a'),250)}
   if(H.leech&&real)heal(H.leech,1);
   render();await wait(220);return real;
@@ -425,7 +426,7 @@ async function win(){
   G.score+=pts;meta.coins+=coin;G.got+=coin;if(quick)G.quick++;
   if(G.stage===10){meta.coins+=50;G.got+=50;G.bonus=50;saveMeta();return end(true)}
   saveMeta();
-  const hl=Math.min(Math.round(H.max*.4)+(H.medic||0),H.max-H.hp);H.hp+=hl;H.block=0;H.psn=0;H.burn=0;H.stun=false;H.mult=1;H.plus=0;
+  const hl=Math.min(Math.round(H.max*.4)+(H.medic||0),H.max-H.hp);H.hp+=hl;H.block=0;H.psn=0;H.burn=0;H.stun=false;H.mult=1;H.plus=0;H.coat=0;
   const nx=G.stage+1,msg=nx===5?'<p>숲이 점점 어두워진다… 어두운 숲에 들어섭니다.</p>':nx===10?'<p>발밑에 지하 동굴 입구가 보인다. 보스가 기다립니다!</p>':'';
   overlay(`<h2>스테이지 ${G.stage} 클리어!</h2><ul><li>사용한 턴<b>${G.turn}턴</b></li><li>퀘스트 (${QT}턴 이내)<b>${quick?`달성 +${QC}`:"실패"}</b></li><li>획득 코인<b>+${coin}</b></li><li>점수<b>+${pts}</b></li><li>휴식 회복<b>HP +${hl}</b></li></ul>${msg}${(G.stage===3||G.stage===7)?`<h3 class="augh">증강 선택 — 하나를 골라 다음 스테이지로</h3><div class="augs">${Object.keys(AUG).filter(k=>!(AUG[k].once&&H.augs.includes(AUG[k].n))).sort(()=>Math.random()-.5).slice(0,3).map(k=>`<button class="aug" data-aug="${k}"><b>${AUG[k].n}</b><span>${AUG[k].d}</span></button>`).join('')}</div>`:'<button id="next">다음 스테이지</button>'}`);
   const go=()=>{closeOv();G.stage++;startStage()};
